@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="maj" android:enabled="true" android:icon="@drawable/ic_sc_update"
+        android:shortcutShortLabel="@string/sc_update" android:shortcutLongLabel="@string/check_updates">
+        <intent android:action="fr.hadrienrose.point.CHECK_UPDATE" android:targetPackage="fr.hadrienrose.point"
+            android:targetClass="fr.hadrienrose.point.MainActivity" />
+    </shortcut>
+</shortcuts>
