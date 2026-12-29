@@ -180,6 +180,13 @@ HTMLAnchorElement.prototype.click=function(){
     inner class NativeBridge {
         private fun ok() = Rules.isSiteHost(pageHost)
 
+        /** Le verrou de Prisme (Verrou), sur sa seule page : la réponse y revient par `window.verrouSigne`. */
+        @JavascriptInterface
+        fun verrouSigner(defi: String?) {
+            if (!ok()) return
+            main.post { if (!isFinishing) Verrou.signer(this@MainActivity, defi) { if (ok()) web.evaluateJavascript(Verrou.js(it), null) } }
+        }
+
         @JavascriptInterface
         fun saveBegin(name: String?, mime: String?, size: Double): String {
             if (!ok() || size < 0 || size > Rules.SAVE_MAX_BYTES) { toastMain(getString(R.string.save_failed, "taille")); return "" }

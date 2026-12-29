@@ -3,6 +3,7 @@
 
     <!-- Le réseau et l'installation des mises à jour. Pas de CAMERA : l'appareil photo du téléphone prend la photo pour l'app. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <queries>
